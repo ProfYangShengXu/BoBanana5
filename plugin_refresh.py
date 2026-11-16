@@ -46,7 +46,7 @@ def refresh():
     # 4. 通知 Reasonix 刷新（写入标记文件）
     refresh_file = os.path.join(PLUGIN_DIR, '.refresh')
     try:
-        with open(refresh_file, 'w') as f:
+        with open(refresh_file, 'w', encoding='utf-8') as f:
             f.write('refresh')
         print("  [+] 刷新标记已写入，Reasonix 将在下次交互时检测")
     except OSError as e:

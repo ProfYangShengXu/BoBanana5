@@ -21,7 +21,7 @@ def _ensure():
     os.makedirs(os.path.dirname(USAGE_FILE) or ".", exist_ok=True)
     if not os.path.exists(USAGE_FILE):
         try:
-            with open(USAGE_FILE, "w") as f:
+            with open(USAGE_FILE, "w", encoding="utf-8") as f:
                 json.dump({}, f)
         except OSError as e:
             print(f"初始化使用记录文件失败: {e}")
@@ -30,7 +30,7 @@ def _ensure():
 def _load():
     _ensure()
     try:
-        with open(USAGE_FILE, "r") as f:
+        with open(USAGE_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         return {}
@@ -39,7 +39,7 @@ def _load():
 def _save(data):
     _ensure()
     try:
-        with open(USAGE_FILE, "w") as f:
+        with open(USAGE_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
     except OSError as e:
         print(f"保存使用记录失败: {e}")

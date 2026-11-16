@@ -84,7 +84,7 @@ def cmd_run(args):
         "status": "started",
         "output": r.stdout.strip()[:500],
     }
-    with open(os.path.join(LOG_DIR, f"{tid}_{int(time.time())}.json"), 'w') as f:
+    with open(os.path.join(LOG_DIR, f"{tid}_{int(time.time())}.json"), 'w', encoding='utf-8') as f:
         json.dump(log_entry, f, ensure_ascii=False, indent=2)
     return 0
 

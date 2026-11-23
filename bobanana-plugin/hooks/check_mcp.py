@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Bobanana 5.0 — SessionStart hook (plugin版): 检测pending + 强制目标模式"""
 
-import os
-import sys
 import json
+import os
 import subprocess
+import sys
 
 PROJECT_ROOT = os.getcwd()
 

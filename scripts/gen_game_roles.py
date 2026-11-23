@@ -1,6 +1,8 @@
 """批量生成游戏工作室角色卡 — 快速引用模式"""
 
-import os, yaml
+import os
+
+import yaml
 
 ROLES_DIR = "skills/roles"
 

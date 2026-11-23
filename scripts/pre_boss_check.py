@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Boss 前置检查：有pending管线时强制设目标模式"""
-import os
-import sys
 import json
+import os
 import subprocess
+import sys
 
 CYCLE_DIR = '.reasonix/cycle'
 TOPIC_FILE = '.reasonix/desktop-topic-titles.json'
@@ -15,7 +15,7 @@ def has_pending():
         try:
             with open(nf, 'r', encoding='utf-8') as f:
                 return len(f.read().strip()) > 0
-        except (OSError, IOError):
+        except OSError:
             return False
     return False
 

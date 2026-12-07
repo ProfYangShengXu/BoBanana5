@@ -12,10 +12,11 @@ Bobanana 5.0 — Role Card Registry CLI
     python role_card_registry.py validate                # 验证所有角色卡
 """
 
+import argparse
 import os
 import sys
+
 import yaml
-import argparse
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, '..', '..'))

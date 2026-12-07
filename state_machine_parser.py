@@ -10,8 +10,9 @@ Bobanana 5.0 — State Machine Parser & Validator
 """
 
 import sys
-import yaml
 from collections import defaultdict
+
+import yaml
 
 
 def load_state_machine(path):

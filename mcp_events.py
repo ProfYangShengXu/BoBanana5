@@ -10,14 +10,14 @@ EUI-NEO C++ 端应通过命名管道或 WebSocket 替代此实现。
     3. JSON 事件流 (events) — 供外部进程订阅
 """
 
+import hashlib
+import json
+import logging
 import os
 import sys
-import json
 import time
-import hashlib
-import logging
 from datetime import datetime
-from threading import Thread, Event
+from threading import Event, Thread
 
 
 class PipelineEvent:

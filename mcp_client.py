@@ -11,9 +11,9 @@ EUI-NEO 桌面端通过此类与 reasonix.exe 通信。
     status = client.get_pipeline_status()
 """
 
-import sys
 import json
 import subprocess
+import sys
 import time
 
 

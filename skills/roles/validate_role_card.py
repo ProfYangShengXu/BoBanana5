@@ -8,9 +8,10 @@ Bobanana 5.0 — Role Card Validator
     python3 validate_role_card.py --all    # 验证 skills/roles/ 下所有角色卡
 """
 
-import sys
 import os
 import re
+import sys
+
 import yaml
 
 

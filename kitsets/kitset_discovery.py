@@ -5,9 +5,9 @@ Boss 角色用此模块自动扫描 kitsets/ 目录，匹配用户目标。
 不修改任何核心模块代码（铁律）。
 """
 
-import os
 import json
 import logging
+import os
 
 KITSETS_DIR = os.path.normpath(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_CACHE = {}  # kitset_name -> {domains, entry_role, path}

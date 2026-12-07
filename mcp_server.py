@@ -7,12 +7,12 @@ Bobanana 5.0 — MCP Server (JSON-RPC 2.0 over stdio)
 EUI-NEO 通过 stdio 发送 JSON-RPC 2.0 请求，本服务器处理并返回结果。
 """
 
-import sys
-import os
 import json
-import yaml
+import os
+import sys
 import traceback
 
+import yaml
 
 PIPELINE_DIR = ".reasonix/pipelines"
 STATE_PATH = ".reasonix/state/machine_state.json"
@@ -163,7 +163,7 @@ def handle_signal_done(params):
 
 def handle_get_role_cards(params):
     tag = params.get("tag")
-    from role_tag_system import load_all_role_cards, get_roles_by_tag
+    from role_tag_system import get_roles_by_tag, load_all_role_cards
     if tag:
         names = get_roles_by_tag(tag)
         cards = [c for c in load_all_role_cards() if c['name'] in names]
@@ -197,7 +197,7 @@ def handle_trigger_hr_recruit(params):
     description = params.get("description", "")
     standards_path = params.get("standards_path")
 
-    from hr_recruitment import start_recruitment, reference_existing_standards
+    from hr_recruitment import reference_existing_standards, start_recruitment
 
     if standards_path:
         recruitment = reference_existing_standards(role_name, standards_path)

@@ -10,15 +10,16 @@ HR 招聘技能：4 并行 subagent 职业研究 + 角色卡生成。
     python hr_recruitment.py quick <role_name> <standards_path>    # 引用已有准则创建
 """
 
+import json
+import logging
 import os
 import sys
-import json
 import time
-import yaml
-import logging
 import urllib.error
 import urllib.request
 from datetime import datetime
+
+import yaml
 
 RECRUIT_DIR = ".reasonix/recruitments"
 ROLES_DIR = "skills/roles"

@@ -5,12 +5,12 @@ Bobanana 5.0 — Pipeline Dashboard (TUI v2)
 UX 优化: 紧凑布局, 彩色, 实时刷新, 一键操作入口
 """
 
-import os
-import sys
 import json
-import time
-import shutil
 import logging
+import os
+import shutil
+import sys
+import time
 from datetime import datetime
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))

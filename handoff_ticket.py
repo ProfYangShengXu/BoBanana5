@@ -10,13 +10,12 @@ Bobanana 5.0 — Handoff Ticket System
     python handoff_ticket.py status                         # 系统状态
 """
 
+import json
+import logging
 import os
 import sys
-import json
 import time
-import logging
 from datetime import datetime
-
 
 HANDOFF_DIR = ".reasonix/handoffs"
 

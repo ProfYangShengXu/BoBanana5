@@ -10,9 +10,8 @@ Bobanana 5.0 — Reasonix 插件注册工具
 """
 
 import os
-import sys
 import shutil
-
+import sys
 
 REASONIX_HOME = os.path.expanduser("~/.reasonix")
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))

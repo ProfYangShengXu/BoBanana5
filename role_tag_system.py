@@ -10,10 +10,11 @@ Bobanana 5.0 — Role Tag System
     python role_tag_system.py scan                           # 扫描并输出所有标签
 """
 
+import logging
 import os
 import sys
+
 import yaml
-import logging
 
 ROLES_DIR = "skills/roles"
 

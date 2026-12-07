@@ -10,6 +10,7 @@ Bobanana 5.0 — 状态机生成器 (Schema标准工具)
 
 import os
 import sys
+
 import yaml
 
 TEMPLATES_DIR = "docs/examples"

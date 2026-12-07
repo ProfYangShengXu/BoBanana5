@@ -11,12 +11,13 @@ Bobanana 5.0 — State Machine Runtime Engine
     python state_machine_engine.py reset                      # 重置状态机
 """
 
+import json
 import os
 import sys
-import json
-import yaml
 import time
 from datetime import datetime
+
+import yaml
 
 
 class StateMachineRuntime:

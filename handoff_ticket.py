@@ -25,7 +25,12 @@ def _ensure_dir():
 
 
 def _ticket_path(ticket_id):
-    return os.path.join(HANDOFF_DIR, f"{ticket_id}.json")
+    # 路径消毒：ticket_id 必须落在 HANDOFF_DIR 内，防止路径穿越读取任意文件
+    base = os.path.realpath(HANDOFF_DIR)
+    path = os.path.realpath(os.path.join(base, f"{ticket_id}.json"))
+    if os.path.commonpath([base, path]) != base:  # 含跨盘符抛 ValueError，由调用方兜底
+        raise ValueError(f"非法工单 ID: {ticket_id}")
+    return path
 
 
 def _next_version(role_name):
@@ -61,11 +66,14 @@ def create_handoff_ticket(sender_id, receiver_id, artifacts=None, pending_decisi
 
 def get_handoff_ticket(ticket_id):
     """获取指定工单"""
-    path = _ticket_path(ticket_id)
-    if not os.path.exists(path):
+    try:
+        path = _ticket_path(ticket_id)
+        if not os.path.exists(path):
+            return None
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (ValueError, OSError, json.JSONDecodeError):
         return None
-    with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
 
 
 def list_handoff_tickets(role_name=None, limit=20):
@@ -77,6 +85,9 @@ def list_handoff_tickets(role_name=None, limit=20):
             try:
                 with open(os.path.join(HANDOFF_DIR, f), 'r', encoding='utf-8') as fh:
                     ticket = json.load(fh)
+                if not isinstance(ticket, dict):
+                    logging.warning("跳过格式异常的工单文件: %s", f)
+                    continue
                 if role_name and ticket.get('sender_id') != role_name and ticket.get('receiver_id') != role_name:
                     continue
                 tickets.append(ticket)

@@ -121,8 +121,12 @@ class EventSubscriber:
                 self._check_file('.reasonix/state/machine_state.json', 'state_changed')
                 # 检查管线状态变化
                 pipeline_dir = '.reasonix/pipelines'
-                if os.path.exists(pipeline_dir):
-                    files = sorted(os.listdir(pipeline_dir), reverse=True)
+                if os.path.isdir(pipeline_dir):
+                    try:
+                        files = sorted(os.listdir(pipeline_dir), reverse=True)
+                    except OSError as e:  # 目录被并发删除/无权限时跳过本轮
+                        logging.warning("列出管线目录失败: %s", e)
+                        files = []
                     if files:
                         self._check_file(
                             os.path.join(pipeline_dir, files[0]),
@@ -130,10 +134,15 @@ class EventSubscriber:
                         )
                 # 检查手单变化
                 handoff_dir = '.reasonix/handoffs'
-                if os.path.exists(handoff_dir):
+                if os.path.isdir(handoff_dir):
                     # directory change check removed (use file-level monitoring)
                     # 监视新工单文件
-                    for f in os.listdir(handoff_dir):
+                    try:
+                        ticket_files = os.listdir(handoff_dir)
+                    except OSError as e:
+                        logging.warning("列出工单目录失败: %s", e)
+                        ticket_files = []
+                    for f in ticket_files:
                         if f.endswith('.json'):
                             self._check_file(
                                 os.path.join(handoff_dir, f),

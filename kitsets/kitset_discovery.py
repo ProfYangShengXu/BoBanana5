@@ -30,7 +30,7 @@ def scan_kitsets():
                 manifest = json.load(f)
             ks_info = {
                 'name': manifest.get('kitset_name', name),
-                'domains': manifest.get('kitset_domains', []),
+                'domains': manifest.get('kitset_domains') or [],
                 'entry_role': manifest.get('entry_role', ''),
                 'path': ks_dir,
                 'description': manifest.get('description', ''),
@@ -57,8 +57,8 @@ def match_kitset(goal, kitsets=None):
 
     for ks in kitsets:
         score = 0
-        for domain in ks['domains']:
-            if domain.lower() in goal_lower:
+        for domain in ks.get('domains') or []:
+            if str(domain).lower() in goal_lower:
                 score += 1
         if score > best_score:
             best_score = score
